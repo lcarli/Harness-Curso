@@ -1,0 +1,5 @@
+.venv/
+.mcp.json
+__pycache__/
+trabalho/*
+!trabalho/.gitkeep
