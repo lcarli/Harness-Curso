@@ -1,48 +1,9 @@
 """Demo 2 - Mini-RAG without embeddings: search, join, answer (works with any provider)."""
-import os, re, sys, unicodedata
-from pathlib import Path
+import os, sys
 
 from dotenv import load_dotenv
 from openai import OpenAI
-
-MANUAL = Path(__file__).parent / "docs" / "manual_aurora.md"
-STOPWORDS = set("a o as os de da do das dos e é em no na nos nas um uma para por com sem que "
-                "qual quais quando como onde se ou ao à vocês voce voces tem ter meu minha "
-                "eu me isso esse essa este esta mais muito pode posso".split())
-
-# ---------- PHASE 1: PREPARE (split the manual into small pieces) ----------
-def normalizar(texto: str) -> str:
-    # lowercase and remove accents: "Glúten" -> "gluten"
-    sem_acento = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode()
-    return sem_acento.lower()
-
-def carregar_trechos(tamanho: int = 500, sobra: int = 80) -> list:
-    texto = MANUAL.read_text(encoding="utf-8")
-    trechos = []
-    for bloco in re.split(r"\n(?=## )", texto):  # one block per "## " heading
-        linhas = bloco.strip().splitlines()
-        secao, corpo = linhas[0].lstrip("# ").strip(), "\n".join(linhas[1:])
-        atual = ""
-        for paragrafo in [p.strip() for p in corpo.split("\n\n") if p.strip()]:
-            if atual and len(atual) + len(paragrafo) > tamanho:
-                trechos.append({"secao": secao, "texto": atual})
-                atual = "..." + atual[-sobra:]  # small overlap keeps context between pieces
-            atual = (atual + "\n" + paragrafo).strip()
-        if atual:
-            trechos.append({"secao": secao, "texto": atual})
-    return trechos
-
-# ---------- PHASE 2: SEARCH (simple keyword scoring) ----------
-def termos(texto: str) -> set:
-    # crude stemming: keep the first 5 letters, so "encomenda" and "encomendas" match
-    palavras = re.findall(r"[a-z0-9]+", normalizar(texto))
-    return {p[:5] for p in palavras if p not in STOPWORDS and len(p) > 2}
-
-def buscar_trechos(pergunta: str, k: int = 3) -> list:
-    procurados = termos(pergunta)
-    pontuados = [(len(procurados & termos(t["secao"] + " " + t["texto"])), t) for t in carregar_trechos()]
-    pontuados = [p for p in pontuados if p[0] > 0]
-    return sorted(pontuados, key=lambda p: p[0], reverse=True)[:k]
+from busca_manual import MANUAL, STOPWORDS, buscar_trechos, carregar_trechos, normalizar, termos
 
 # ---------- PHASE 3: ANSWER (prompt with the retrieved pieces) ----------
 def montar_prompt(pergunta: str, achados: list) -> str:

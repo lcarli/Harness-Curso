@@ -1,0 +1,13 @@
+produto_id,nome,categoria,preco_atual
+PR01,Cafe coado,bebida,12.00
+PR02,Cappuccino,bebida,18.00
+PR03,Cha gelado,bebida,14.00
+PR04,Chocolate,bebida,17.00
+PR05,Pao de queijo,comida,8.00
+PR06,Croissant,comida,16.00
+PR07,Bolo,comida,15.00
+PR08,Sanduiche,comida,25.00
+PR09,Kit cafe,kit,95.00
+PR10,Caneca,acessorio,42.00
+PR11,Grao especial,produto,65.00
+PR12,Garrafa,acessorio,79.00

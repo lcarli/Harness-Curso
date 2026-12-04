@@ -1,0 +1,6 @@
+{
+  "name": "aurora-lab-build",
+  "private": true,
+  "scripts": { "pdf": "node gerar_manuais.cjs" },
+  "devDependencies": { "pdf-lib": "^1.17.1" }
+}

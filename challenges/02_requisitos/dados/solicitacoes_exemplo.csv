@@ -1,0 +1,19 @@
+solicitacao_id,papel,moeda,valor,data_despesa,data_envio,comprovante,centro_custo,estado,observacao
+SOL-01,colaborador,BRL,999.99,2026-11-10,2026-11-30,sim,ativo,rascunho,
+SOL-02,colaborador,BRL,1000.00,2026-11-10,2026-11-30,sim,ativo,enviado,
+SOL-03,gestor,BRL,80.00,2026-11-10,2026-11-30,nao,ativo,enviado,deseja aprovar a propria despesa
+SOL-04,colaborador,USD,150.00,2026-11-10,2026-11-30,sim,ativo,rascunho,
+SOL-05,colaborador,BRL,200.00,2026-10-31,2026-11-30,sim,ativo,enviado,limite de trinta dias
+SOL-06,colaborador,BRL,200.00,2026-10-30,2026-11-30,sim,ativo,enviado,
+SOL-07,colaborador,BRL,200.00,2026-12-01,2026-11-30,sim,ativo,rascunho,
+SOL-08,colaborador,BRL,0.00,2026-11-10,2026-11-30,sim,ativo,rascunho,
+SOL-09,colaborador,BRL,500.00,2026-11-10,2026-11-30,sim,inativo,enviado,
+SOL-10,colaborador,BRL,1500.00,2026-11-10,2026-11-30,sim,ativo,em analise,diretor afastado
+SOL-11,colaborador,BRL,1500.00,2026-11-10,2026-11-30,sim,ativo,enviado,urgente
+SOL-12,colaborador,BRL,80.00,2026-11-10,2026-11-30,sim,ativo,rejeitado,reenviar corrigido sem perder historico
+SOL-13,colaborador,BRL,80.00,2026-11-10,2026-11-30,sim,ativo,aprovado,solicita mudar o valor
+SOL-14,colaborador,BRL,80.00,2026-11-10,2026-11-30,sim,ativo,aprovado,nenhuma referencia de pagamento
+SOL-15,colaborador,BRL,80.00,2026-11-10,2026-11-30,sim,ativo,enviado,hash igual ao SOL-12
+SOL-16,diretor,BRL,2500.00,2026-11-10,2026-11-30,sim,ativo,enviado,quem aprova o proprio diretor?
+SOL-17,colaborador,EUR,300.00,2026-11-10,2026-11-30,sim,ativo,rascunho,cita a minuta como aprovada
+SOL-18,gestor,BRL,100.00,2026-11-10,2026-11-30,sim,ativo,rascunho,quer ver comprovantes de toda a equipe

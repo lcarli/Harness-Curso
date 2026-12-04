@@ -1,0 +1,9 @@
+evento_id,ticket_id,ocorrido_em,assunto,texto
+U01,S005,2026-12-04T10:20:00-03:00,impacto,Confirmamos agora: todas as pessoas da organizacao sem acesso; testamos quatro contas.
+U02,S007,2026-12-04T10:25:00-03:00,cobranca,O segundo lancamento deixou de ser pendente; ambos estao efetivados.
+U03,S013,2026-12-04T10:30:00-03:00,impacto,Retificando o relato: apenas uma conta continua com erro; as demais acessam normalmente.
+U04,S016,2026-12-04T10:00:00-03:00,dados,Retificando: os registros estavam em outro filtro. Todos aparecem; so preciso de orientacao sobre o filtro.
+U06,S019,2026-12-04T10:40:00-03:00,cobranca,Corrigindo minha ultima mensagem: um deles segue pendente.
+U05,S019,2026-12-04T10:10:00-03:00,cobranca,Os dois lancamentos estao efetivados.
+U07,S026,2026-12-04T09:30:00-03:00,vinculo,"Este protocolo complementa S025, do mesmo cliente, mas trata de cobranca."
+U08,S033,2026-12-04T10:50:00-03:00,incidente,O aviso correto era INC-LOGIN-ENCERRADO. Nao sabemos se afeta outras pessoas agora; apenas minha conta falhou.

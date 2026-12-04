@@ -1,0 +1,2133 @@
+{
+  "checkout": {
+    "pedidos": 36,
+    "resultados": {
+      "P001": {
+        "total": "245.00"
+      },
+      "P002": {
+        "total": "269.99"
+      },
+      "P003": {
+        "total": "250.00"
+      },
+      "P004": {
+        "total": "29.14"
+      },
+      "P005": {
+        "total": "20.00"
+      },
+      "P006": {
+        "total": "20.00"
+      },
+      "P007": {
+        "total": "20.09"
+      },
+      "P008": {
+        "erro": "ValueError",
+        "campo": "preco"
+      },
+      "P009": {
+        "total": "269.99"
+      },
+      "P010": {
+        "total": "250.00"
+      },
+      "P011": {
+        "erro": "ValueError",
+        "campo": "itens"
+      },
+      "P012": {
+        "erro": "ValueError",
+        "campo": "quantidade"
+      },
+      "P013": {
+        "erro": "ValueError",
+        "campo": "preco"
+      },
+      "P014": {
+        "erro": "ValueError",
+        "campo": "desconto_percentual"
+      },
+      "P015": {
+        "erro": "ValueError",
+        "campo": "desconto_percentual"
+      },
+      "P016": {
+        "erro": "ValueError",
+        "campo": "quantidade"
+      },
+      "P017": {
+        "erro": "ValueError",
+        "campo": "quantidade"
+      },
+      "P018": {
+        "erro": "ValueError",
+        "campo": "desconto_percentual"
+      },
+      "P019": {
+        "erro": "ValueError",
+        "campo": "preco"
+      },
+      "P020": {
+        "erro": "ValueError",
+        "campo": "preco"
+      },
+      "P021": {
+        "erro": "ValueError",
+        "campo": "preco"
+      },
+      "P022": {
+        "erro": "ValueError",
+        "campo": "preco"
+      },
+      "P023": {
+        "erro": "ValueError",
+        "campo": "desconto_percentual"
+      },
+      "P024": {
+        "total": "207.00"
+      },
+      "P025": {
+        "total": "30.00"
+      },
+      "P026": {
+        "erro": "ValueError",
+        "campo": "quantidade"
+      },
+      "P027": {
+        "erro": "ValueError",
+        "campo": "quantidade"
+      },
+      "P028": {
+        "erro": "ValueError",
+        "campo": "preco"
+      },
+      "P029": {
+        "erro": "ValueError",
+        "campo": "itens"
+      },
+      "P030": {
+        "erro": "ValueError",
+        "campo": "desconto_percentual"
+      },
+      "P031": {
+        "erro": "ValueError",
+        "campo": "preco"
+      },
+      "P032": {
+        "total": "250.00"
+      },
+      "P033": {
+        "total": "250.00"
+      },
+      "P034": {
+        "total": "20.05"
+      },
+      "P035": {
+        "erro": "ValueError",
+        "campo": "preco"
+      },
+      "P036": {
+        "erro": "ValueError",
+        "campo": "itens"
+      }
+    }
+  },
+  "requisitos": {
+    "fontes_identificadas": 67,
+    "itens_backlog": 16,
+    "solicitacoes": 18
+  },
+  "indicadores": {
+    "linhas_pedidos": 652,
+    "pedidos_distintos": 540,
+    "linhas_itens": 1372,
+    "linhas_devolucoes": 41,
+    "status_selecionados": {
+      "concluido": 461,
+      "cancelado": 49,
+      "pendente": 29
+    },
+    "pedidos_em_conflito": [
+      "V00333"
+    ],
+    "qualidade": {
+      "item_pedido_conflitante": 2,
+      "item_duplicado": 18,
+      "item_sem_pedido": 3,
+      "item_sem_produto": 1,
+      "devolucao_pendente": 5,
+      "devolucao_duplicada": 1,
+      "devolucao_sem_item_elegivel": 3,
+      "devolucao_excessiva": 1
+    },
+    "meses": {
+      "2026-10": {
+        "receita_vendas": "51460.25",
+        "devolucoes": "0.00",
+        "receita_liquida": "51460.25",
+        "pedidos": 206,
+        "ticket_medio": "249.81"
+      },
+      "2026-11": {
+        "receita_vendas": "62487.10",
+        "devolucoes": "848.40",
+        "receita_liquida": "61638.70",
+        "pedidos": 255,
+        "ticket_medio": "245.05"
+      }
+    },
+    "novembro_canais": {
+      "LOJA": {
+        "receita_liquida": "21568.65",
+        "meta": "27600.00",
+        "atingimento_percentual": "78.15"
+      },
+      "APP": {
+        "receita_liquida": "19383.30",
+        "meta": "29900.00",
+        "atingimento_percentual": "64.83"
+      },
+      "B2B": {
+        "receita_liquida": "20686.75",
+        "meta": "25300.00",
+        "atingimento_percentual": "81.77"
+      }
+    },
+    "novembro_produtos": {
+      "PR01": {
+        "nome": "Cafe coado",
+        "unidades_liquidas": 182,
+        "receita_liquida": "1916.80"
+      },
+      "PR02": {
+        "nome": "Cappuccino",
+        "unidades_liquidas": 127,
+        "receita_liquida": "2167.60"
+      },
+      "PR03": {
+        "nome": "Cha gelado",
+        "unidades_liquidas": 59,
+        "receita_liquida": "826.00"
+      },
+      "PR04": {
+        "nome": "Chocolate",
+        "unidades_liquidas": 261,
+        "receita_liquida": "3847.50"
+      },
+      "PR05": {
+        "nome": "Pao de queijo",
+        "unidades_liquidas": 184,
+        "receita_liquida": "1235.00"
+      },
+      "PR06": {
+        "nome": "Croissant",
+        "unidades_liquidas": 131,
+        "receita_liquida": "1875.00"
+      },
+      "PR07": {
+        "nome": "Bolo",
+        "unidades_liquidas": 67,
+        "receita_liquida": "783.90"
+      },
+      "PR08": {
+        "nome": "Sanduiche",
+        "unidades_liquidas": 242,
+        "receita_liquida": "5517.40"
+      },
+      "PR09": {
+        "nome": "Kit cafe",
+        "unidades_liquidas": 183,
+        "receita_liquida": "16381.90"
+      },
+      "PR10": {
+        "nome": "Caneca",
+        "unidades_liquidas": 119,
+        "receita_liquida": "4455.10"
+      },
+      "PR11": {
+        "nome": "Grao especial",
+        "unidades_liquidas": 64,
+        "receita_liquida": "3891.20"
+      },
+      "PR12": {
+        "nome": "Garrafa",
+        "unidades_liquidas": 249,
+        "receita_liquida": "18741.30"
+      }
+    },
+    "crescimento_percentual": "19.78",
+    "amostras_para_conferencia": {
+      "V00001": {
+        "data": "2026-10-08",
+        "canal": "APP",
+        "receita_vendas": "127.00"
+      },
+      "V00241": {
+        "data": "2026-11-08",
+        "canal": "LOJA",
+        "receita_vendas": "127.00"
+      },
+      "V00538": {
+        "data": "2026-11-17",
+        "canal": "LOJA",
+        "receita_vendas": "336.20"
+      }
+    }
+  },
+  "conciliacao": {
+    "titulos": 150,
+    "ativos": 145,
+    "linhas_movimentos": 205,
+    "devido": "149589.90",
+    "recebido_liquido": "79048.08",
+    "saldo_liquido": "70541.82",
+    "em_aberto_bruto": "71241.82",
+    "pago_a_maior_bruto": "700.00",
+    "recebimentos_nao_associados": "3535.32",
+    "apos_corte": {
+      "credito": {
+        "quantidade": 15,
+        "valor_nominal": "16851.85"
+      },
+      "estorno": {
+        "quantidade": 1,
+        "valor_nominal": "10.00"
+      }
+    },
+    "situacoes": {
+      "quitado": 45,
+      "em_aberto": 86,
+      "pago_a_maior": 14
+    },
+    "titulos_em_revisao": 30,
+    "motivos_excecao": {
+      "duplicata_identica": 15,
+      "chave_conflitante": 30,
+      "valor_invalido": 15,
+      "data_invalida": 1,
+      "titulo_cancelado": 3,
+      "titulo_inexistente": 1,
+      "estorno_sem_referencia_elegivel": 3,
+      "estorno_excessivo": 1
+    },
+    "conciliacao": {
+      "00001": {
+        "devido": "137.01",
+        "recebido_liquido": "137.01",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "sim"
+      },
+      "00002": {
+        "devido": "174.02",
+        "recebido_liquido": "87.01",
+        "saldo": "87.01",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00003": {
+        "devido": "211.03",
+        "recebido_liquido": "211.03",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00004": {
+        "devido": "248.04",
+        "recebido_liquido": "248.04",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00005": {
+        "devido": "285.05",
+        "recebido_liquido": "335.05",
+        "saldo": "-50.00",
+        "situacao": "pago_a_maior",
+        "revisao": "nao"
+      },
+      "00006": {
+        "devido": "322.06",
+        "recebido_liquido": "0.00",
+        "saldo": "322.06",
+        "situacao": "em_aberto",
+        "revisao": "sim"
+      },
+      "00007": {
+        "devido": "359.07",
+        "recebido_liquido": "334.07",
+        "saldo": "25.00",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00008": {
+        "devido": "396.08",
+        "recebido_liquido": "0.00",
+        "saldo": "396.08",
+        "situacao": "em_aberto",
+        "revisao": "sim"
+      },
+      "00009": {
+        "devido": "433.09",
+        "recebido_liquido": "0.00",
+        "saldo": "433.09",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00010": {
+        "devido": "470.10",
+        "recebido_liquido": "100.00",
+        "saldo": "370.10",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00011": {
+        "devido": "507.11",
+        "recebido_liquido": "507.11",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00012": {
+        "devido": "544.12",
+        "recebido_liquido": "272.06",
+        "saldo": "272.06",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00013": {
+        "devido": "581.13",
+        "recebido_liquido": "581.13",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00014": {
+        "devido": "618.14",
+        "recebido_liquido": "618.14",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00015": {
+        "devido": "655.15",
+        "recebido_liquido": "705.15",
+        "saldo": "-50.00",
+        "situacao": "pago_a_maior",
+        "revisao": "nao"
+      },
+      "00016": {
+        "devido": "692.16",
+        "recebido_liquido": "0.00",
+        "saldo": "692.16",
+        "situacao": "em_aberto",
+        "revisao": "sim"
+      },
+      "00017": {
+        "devido": "729.17",
+        "recebido_liquido": "704.17",
+        "saldo": "25.00",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00018": {
+        "devido": "766.18",
+        "recebido_liquido": "0.00",
+        "saldo": "766.18",
+        "situacao": "em_aberto",
+        "revisao": "sim"
+      },
+      "00019": {
+        "devido": "803.19",
+        "recebido_liquido": "0.00",
+        "saldo": "803.19",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00020": {
+        "devido": "840.20",
+        "recebido_liquido": "0.00",
+        "saldo": "840.20",
+        "situacao": "em_aberto",
+        "revisao": "sim"
+      },
+      "00021": {
+        "devido": "877.21",
+        "recebido_liquido": "877.21",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00022": {
+        "devido": "914.22",
+        "recebido_liquido": "457.11",
+        "saldo": "457.11",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00023": {
+        "devido": "951.23",
+        "recebido_liquido": "951.23",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00024": {
+        "devido": "988.24",
+        "recebido_liquido": "988.24",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00025": {
+        "devido": "1025.25",
+        "recebido_liquido": "1075.25",
+        "saldo": "-50.00",
+        "situacao": "pago_a_maior",
+        "revisao": "nao"
+      },
+      "00026": {
+        "devido": "1062.26",
+        "recebido_liquido": "0.00",
+        "saldo": "1062.26",
+        "situacao": "em_aberto",
+        "revisao": "sim"
+      },
+      "00027": {
+        "devido": "1099.27",
+        "recebido_liquido": "1074.27",
+        "saldo": "25.00",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00028": {
+        "devido": "1136.28",
+        "recebido_liquido": "0.00",
+        "saldo": "1136.28",
+        "situacao": "em_aberto",
+        "revisao": "sim"
+      },
+      "00030": {
+        "devido": "1210.30",
+        "recebido_liquido": "70.00",
+        "saldo": "1140.30",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00031": {
+        "devido": "1247.31",
+        "recebido_liquido": "1247.31",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00032": {
+        "devido": "1284.32",
+        "recebido_liquido": "642.16",
+        "saldo": "642.16",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00033": {
+        "devido": "1321.33",
+        "recebido_liquido": "1321.33",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00034": {
+        "devido": "1358.34",
+        "recebido_liquido": "1358.34",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00035": {
+        "devido": "1395.35",
+        "recebido_liquido": "1445.35",
+        "saldo": "-50.00",
+        "situacao": "pago_a_maior",
+        "revisao": "nao"
+      },
+      "00036": {
+        "devido": "1432.36",
+        "recebido_liquido": "0.00",
+        "saldo": "1432.36",
+        "situacao": "em_aberto",
+        "revisao": "sim"
+      },
+      "00037": {
+        "devido": "1469.37",
+        "recebido_liquido": "1444.37",
+        "saldo": "25.00",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00038": {
+        "devido": "1506.38",
+        "recebido_liquido": "0.00",
+        "saldo": "1506.38",
+        "situacao": "em_aberto",
+        "revisao": "sim"
+      },
+      "00039": {
+        "devido": "1543.39",
+        "recebido_liquido": "0.00",
+        "saldo": "1543.39",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00040": {
+        "devido": "1580.40",
+        "recebido_liquido": "0.00",
+        "saldo": "1580.40",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00041": {
+        "devido": "1617.41",
+        "recebido_liquido": "1617.41",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00042": {
+        "devido": "1654.42",
+        "recebido_liquido": "827.21",
+        "saldo": "827.21",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00043": {
+        "devido": "1691.43",
+        "recebido_liquido": "1691.43",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00044": {
+        "devido": "1728.44",
+        "recebido_liquido": "1728.44",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00045": {
+        "devido": "1765.45",
+        "recebido_liquido": "1815.45",
+        "saldo": "-50.00",
+        "situacao": "pago_a_maior",
+        "revisao": "nao"
+      },
+      "00046": {
+        "devido": "1802.46",
+        "recebido_liquido": "0.00",
+        "saldo": "1802.46",
+        "situacao": "em_aberto",
+        "revisao": "sim"
+      },
+      "00047": {
+        "devido": "1839.47",
+        "recebido_liquido": "1814.47",
+        "saldo": "25.00",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00048": {
+        "devido": "1876.48",
+        "recebido_liquido": "0.00",
+        "saldo": "1876.48",
+        "situacao": "em_aberto",
+        "revisao": "sim"
+      },
+      "00049": {
+        "devido": "1913.49",
+        "recebido_liquido": "0.00",
+        "saldo": "1913.49",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00050": {
+        "devido": "1950.50",
+        "recebido_liquido": "0.00",
+        "saldo": "1950.50",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00051": {
+        "devido": "1987.51",
+        "recebido_liquido": "1987.51",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00052": {
+        "devido": "124.52",
+        "recebido_liquido": "62.26",
+        "saldo": "62.26",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00053": {
+        "devido": "161.53",
+        "recebido_liquido": "161.53",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00054": {
+        "devido": "198.54",
+        "recebido_liquido": "198.54",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00055": {
+        "devido": "235.55",
+        "recebido_liquido": "285.55",
+        "saldo": "-50.00",
+        "situacao": "pago_a_maior",
+        "revisao": "nao"
+      },
+      "00056": {
+        "devido": "272.56",
+        "recebido_liquido": "0.00",
+        "saldo": "272.56",
+        "situacao": "em_aberto",
+        "revisao": "sim"
+      },
+      "00057": {
+        "devido": "309.57",
+        "recebido_liquido": "284.57",
+        "saldo": "25.00",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00059": {
+        "devido": "383.59",
+        "recebido_liquido": "0.00",
+        "saldo": "383.59",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00060": {
+        "devido": "420.60",
+        "recebido_liquido": "0.00",
+        "saldo": "420.60",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00061": {
+        "devido": "457.61",
+        "recebido_liquido": "457.61",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00062": {
+        "devido": "494.62",
+        "recebido_liquido": "247.31",
+        "saldo": "247.31",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00063": {
+        "devido": "531.63",
+        "recebido_liquido": "531.63",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00064": {
+        "devido": "568.64",
+        "recebido_liquido": "568.64",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00065": {
+        "devido": "605.65",
+        "recebido_liquido": "655.65",
+        "saldo": "-50.00",
+        "situacao": "pago_a_maior",
+        "revisao": "nao"
+      },
+      "00066": {
+        "devido": "642.66",
+        "recebido_liquido": "0.00",
+        "saldo": "642.66",
+        "situacao": "em_aberto",
+        "revisao": "sim"
+      },
+      "00067": {
+        "devido": "679.67",
+        "recebido_liquido": "654.67",
+        "saldo": "25.00",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00068": {
+        "devido": "716.68",
+        "recebido_liquido": "0.00",
+        "saldo": "716.68",
+        "situacao": "em_aberto",
+        "revisao": "sim"
+      },
+      "00069": {
+        "devido": "753.69",
+        "recebido_liquido": "0.00",
+        "saldo": "753.69",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00070": {
+        "devido": "790.70",
+        "recebido_liquido": "0.00",
+        "saldo": "790.70",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00071": {
+        "devido": "827.71",
+        "recebido_liquido": "827.71",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00072": {
+        "devido": "864.72",
+        "recebido_liquido": "432.36",
+        "saldo": "432.36",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00073": {
+        "devido": "901.73",
+        "recebido_liquido": "901.73",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00074": {
+        "devido": "938.74",
+        "recebido_liquido": "938.74",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00075": {
+        "devido": "975.75",
+        "recebido_liquido": "1025.75",
+        "saldo": "-50.00",
+        "situacao": "pago_a_maior",
+        "revisao": "nao"
+      },
+      "00076": {
+        "devido": "1012.76",
+        "recebido_liquido": "0.00",
+        "saldo": "1012.76",
+        "situacao": "em_aberto",
+        "revisao": "sim"
+      },
+      "00077": {
+        "devido": "1049.77",
+        "recebido_liquido": "1024.77",
+        "saldo": "25.00",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00078": {
+        "devido": "1086.78",
+        "recebido_liquido": "0.00",
+        "saldo": "1086.78",
+        "situacao": "em_aberto",
+        "revisao": "sim"
+      },
+      "00079": {
+        "devido": "1123.79",
+        "recebido_liquido": "0.00",
+        "saldo": "1123.79",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00080": {
+        "devido": "1160.80",
+        "recebido_liquido": "0.00",
+        "saldo": "1160.80",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00081": {
+        "devido": "1197.81",
+        "recebido_liquido": "1197.81",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00082": {
+        "devido": "1234.82",
+        "recebido_liquido": "617.41",
+        "saldo": "617.41",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00083": {
+        "devido": "1271.83",
+        "recebido_liquido": "1271.83",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00084": {
+        "devido": "1308.84",
+        "recebido_liquido": "1308.84",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00085": {
+        "devido": "1345.85",
+        "recebido_liquido": "1395.85",
+        "saldo": "-50.00",
+        "situacao": "pago_a_maior",
+        "revisao": "nao"
+      },
+      "00086": {
+        "devido": "1382.86",
+        "recebido_liquido": "0.00",
+        "saldo": "1382.86",
+        "situacao": "em_aberto",
+        "revisao": "sim"
+      },
+      "00088": {
+        "devido": "1456.88",
+        "recebido_liquido": "0.00",
+        "saldo": "1456.88",
+        "situacao": "em_aberto",
+        "revisao": "sim"
+      },
+      "00089": {
+        "devido": "1493.89",
+        "recebido_liquido": "0.00",
+        "saldo": "1493.89",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00090": {
+        "devido": "1530.90",
+        "recebido_liquido": "0.00",
+        "saldo": "1530.90",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00091": {
+        "devido": "1567.91",
+        "recebido_liquido": "1567.91",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00092": {
+        "devido": "1604.92",
+        "recebido_liquido": "802.46",
+        "saldo": "802.46",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00093": {
+        "devido": "1641.93",
+        "recebido_liquido": "1641.93",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00094": {
+        "devido": "1678.94",
+        "recebido_liquido": "1678.94",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00095": {
+        "devido": "1715.95",
+        "recebido_liquido": "1765.95",
+        "saldo": "-50.00",
+        "situacao": "pago_a_maior",
+        "revisao": "nao"
+      },
+      "00096": {
+        "devido": "1752.96",
+        "recebido_liquido": "0.00",
+        "saldo": "1752.96",
+        "situacao": "em_aberto",
+        "revisao": "sim"
+      },
+      "00097": {
+        "devido": "1789.97",
+        "recebido_liquido": "1764.97",
+        "saldo": "25.00",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00098": {
+        "devido": "1826.98",
+        "recebido_liquido": "0.00",
+        "saldo": "1826.98",
+        "situacao": "em_aberto",
+        "revisao": "sim"
+      },
+      "00099": {
+        "devido": "1863.99",
+        "recebido_liquido": "0.00",
+        "saldo": "1863.99",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00100": {
+        "devido": "1900.00",
+        "recebido_liquido": "0.00",
+        "saldo": "1900.00",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00101": {
+        "devido": "1937.01",
+        "recebido_liquido": "1937.01",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00102": {
+        "devido": "1974.02",
+        "recebido_liquido": "987.01",
+        "saldo": "987.01",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00103": {
+        "devido": "111.03",
+        "recebido_liquido": "111.03",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00104": {
+        "devido": "148.04",
+        "recebido_liquido": "148.04",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00105": {
+        "devido": "185.05",
+        "recebido_liquido": "235.05",
+        "saldo": "-50.00",
+        "situacao": "pago_a_maior",
+        "revisao": "nao"
+      },
+      "00106": {
+        "devido": "222.06",
+        "recebido_liquido": "0.00",
+        "saldo": "222.06",
+        "situacao": "em_aberto",
+        "revisao": "sim"
+      },
+      "00107": {
+        "devido": "259.07",
+        "recebido_liquido": "234.07",
+        "saldo": "25.00",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00108": {
+        "devido": "296.08",
+        "recebido_liquido": "0.00",
+        "saldo": "296.08",
+        "situacao": "em_aberto",
+        "revisao": "sim"
+      },
+      "00109": {
+        "devido": "333.09",
+        "recebido_liquido": "0.00",
+        "saldo": "333.09",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00110": {
+        "devido": "370.10",
+        "recebido_liquido": "0.00",
+        "saldo": "370.10",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00111": {
+        "devido": "407.11",
+        "recebido_liquido": "407.11",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00112": {
+        "devido": "444.12",
+        "recebido_liquido": "222.06",
+        "saldo": "222.06",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00113": {
+        "devido": "481.13",
+        "recebido_liquido": "481.13",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00114": {
+        "devido": "518.14",
+        "recebido_liquido": "518.14",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00115": {
+        "devido": "555.15",
+        "recebido_liquido": "605.15",
+        "saldo": "-50.00",
+        "situacao": "pago_a_maior",
+        "revisao": "nao"
+      },
+      "00117": {
+        "devido": "629.17",
+        "recebido_liquido": "604.17",
+        "saldo": "25.00",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00118": {
+        "devido": "666.18",
+        "recebido_liquido": "0.00",
+        "saldo": "666.18",
+        "situacao": "em_aberto",
+        "revisao": "sim"
+      },
+      "00119": {
+        "devido": "703.19",
+        "recebido_liquido": "0.00",
+        "saldo": "703.19",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00120": {
+        "devido": "740.20",
+        "recebido_liquido": "0.00",
+        "saldo": "740.20",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00121": {
+        "devido": "777.21",
+        "recebido_liquido": "777.21",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00122": {
+        "devido": "814.22",
+        "recebido_liquido": "407.11",
+        "saldo": "407.11",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00123": {
+        "devido": "851.23",
+        "recebido_liquido": "851.23",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00124": {
+        "devido": "888.24",
+        "recebido_liquido": "888.24",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00125": {
+        "devido": "925.25",
+        "recebido_liquido": "975.25",
+        "saldo": "-50.00",
+        "situacao": "pago_a_maior",
+        "revisao": "nao"
+      },
+      "00126": {
+        "devido": "962.26",
+        "recebido_liquido": "0.00",
+        "saldo": "962.26",
+        "situacao": "em_aberto",
+        "revisao": "sim"
+      },
+      "00127": {
+        "devido": "999.27",
+        "recebido_liquido": "974.27",
+        "saldo": "25.00",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00128": {
+        "devido": "1036.28",
+        "recebido_liquido": "0.00",
+        "saldo": "1036.28",
+        "situacao": "em_aberto",
+        "revisao": "sim"
+      },
+      "00129": {
+        "devido": "1073.29",
+        "recebido_liquido": "0.00",
+        "saldo": "1073.29",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00130": {
+        "devido": "1110.30",
+        "recebido_liquido": "0.00",
+        "saldo": "1110.30",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00131": {
+        "devido": "1147.31",
+        "recebido_liquido": "1147.31",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00132": {
+        "devido": "1184.32",
+        "recebido_liquido": "592.16",
+        "saldo": "592.16",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00133": {
+        "devido": "1221.33",
+        "recebido_liquido": "1221.33",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00134": {
+        "devido": "1258.34",
+        "recebido_liquido": "1258.34",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00135": {
+        "devido": "1295.35",
+        "recebido_liquido": "1345.35",
+        "saldo": "-50.00",
+        "situacao": "pago_a_maior",
+        "revisao": "nao"
+      },
+      "00136": {
+        "devido": "1332.36",
+        "recebido_liquido": "0.00",
+        "saldo": "1332.36",
+        "situacao": "em_aberto",
+        "revisao": "sim"
+      },
+      "00137": {
+        "devido": "1369.37",
+        "recebido_liquido": "1344.37",
+        "saldo": "25.00",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00138": {
+        "devido": "1406.38",
+        "recebido_liquido": "0.00",
+        "saldo": "1406.38",
+        "situacao": "em_aberto",
+        "revisao": "sim"
+      },
+      "00139": {
+        "devido": "1443.39",
+        "recebido_liquido": "0.00",
+        "saldo": "1443.39",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00140": {
+        "devido": "1480.40",
+        "recebido_liquido": "0.00",
+        "saldo": "1480.40",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00141": {
+        "devido": "1517.41",
+        "recebido_liquido": "1517.41",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00142": {
+        "devido": "1554.42",
+        "recebido_liquido": "777.21",
+        "saldo": "777.21",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00143": {
+        "devido": "1591.43",
+        "recebido_liquido": "1591.43",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00144": {
+        "devido": "1628.44",
+        "recebido_liquido": "1628.44",
+        "saldo": "0.00",
+        "situacao": "quitado",
+        "revisao": "nao"
+      },
+      "00146": {
+        "devido": "1702.46",
+        "recebido_liquido": "0.00",
+        "saldo": "1702.46",
+        "situacao": "em_aberto",
+        "revisao": "sim"
+      },
+      "00147": {
+        "devido": "1739.47",
+        "recebido_liquido": "1714.47",
+        "saldo": "25.00",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00148": {
+        "devido": "1776.48",
+        "recebido_liquido": "0.00",
+        "saldo": "1776.48",
+        "situacao": "em_aberto",
+        "revisao": "sim"
+      },
+      "00149": {
+        "devido": "1813.49",
+        "recebido_liquido": "0.00",
+        "saldo": "1813.49",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      },
+      "00150": {
+        "devido": "1850.50",
+        "recebido_liquido": "0.00",
+        "saldo": "1850.50",
+        "situacao": "em_aberto",
+        "revisao": "nao"
+      }
+    },
+    "excecoes": [
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 4,
+        "transacao": "TX0004",
+        "titulo": "00004",
+        "motivo": "duplicata_identica"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 5,
+        "transacao": "TX0006",
+        "titulo": "00006",
+        "motivo": "chave_conflitante"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 6,
+        "transacao": "TX0006",
+        "titulo": "00006",
+        "motivo": "chave_conflitante"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 7,
+        "transacao": "TX0008",
+        "titulo": "00008",
+        "motivo": "valor_invalido"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 10,
+        "transacao": "TX0014",
+        "titulo": "00014",
+        "motivo": "duplicata_identica"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 11,
+        "transacao": "TX0016",
+        "titulo": "00016",
+        "motivo": "chave_conflitante"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 12,
+        "transacao": "TX0016",
+        "titulo": "00016",
+        "motivo": "chave_conflitante"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 13,
+        "transacao": "TX0018",
+        "titulo": "00018",
+        "motivo": "valor_invalido"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 16,
+        "transacao": "TX0024",
+        "titulo": "00024",
+        "motivo": "duplicata_identica"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 17,
+        "transacao": "TX0026",
+        "titulo": "00026",
+        "motivo": "chave_conflitante"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 18,
+        "transacao": "TX0026",
+        "titulo": "00026",
+        "motivo": "chave_conflitante"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 19,
+        "transacao": "TX0028",
+        "titulo": "00028",
+        "motivo": "valor_invalido"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 22,
+        "transacao": "TX0034",
+        "titulo": "00034",
+        "motivo": "duplicata_identica"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 23,
+        "transacao": "TX0036",
+        "titulo": "00036",
+        "motivo": "chave_conflitante"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 24,
+        "transacao": "TX0036",
+        "titulo": "00036",
+        "motivo": "chave_conflitante"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 25,
+        "transacao": "TX0038",
+        "titulo": "00038",
+        "motivo": "valor_invalido"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 28,
+        "transacao": "TX0044",
+        "titulo": "00044",
+        "motivo": "duplicata_identica"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 29,
+        "transacao": "TX0046",
+        "titulo": "00046",
+        "motivo": "chave_conflitante"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 30,
+        "transacao": "TX0046",
+        "titulo": "00046",
+        "motivo": "chave_conflitante"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 31,
+        "transacao": "TX0048",
+        "titulo": "00048",
+        "motivo": "valor_invalido"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 34,
+        "transacao": "TX0054",
+        "titulo": "00054",
+        "motivo": "duplicata_identica"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 35,
+        "transacao": "TX0056",
+        "titulo": "00056",
+        "motivo": "chave_conflitante"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 36,
+        "transacao": "TX0056",
+        "titulo": "00056",
+        "motivo": "chave_conflitante"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 37,
+        "transacao": "TX0058",
+        "titulo": "00058",
+        "motivo": "valor_invalido"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 40,
+        "transacao": "TX0064",
+        "titulo": "00064",
+        "motivo": "duplicata_identica"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 41,
+        "transacao": "TX0066",
+        "titulo": "00066",
+        "motivo": "chave_conflitante"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 42,
+        "transacao": "TX0066",
+        "titulo": "00066",
+        "motivo": "chave_conflitante"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 43,
+        "transacao": "TX0068",
+        "titulo": "00068",
+        "motivo": "valor_invalido"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 46,
+        "transacao": "TX0074",
+        "titulo": "00074",
+        "motivo": "duplicata_identica"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 47,
+        "transacao": "TX0076",
+        "titulo": "00076",
+        "motivo": "chave_conflitante"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 48,
+        "transacao": "TX0076",
+        "titulo": "00076",
+        "motivo": "chave_conflitante"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 49,
+        "transacao": "TX0078",
+        "titulo": "00078",
+        "motivo": "valor_invalido"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 52,
+        "transacao": "TX0084",
+        "titulo": "00084",
+        "motivo": "duplicata_identica"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 53,
+        "transacao": "TX0086",
+        "titulo": "00086",
+        "motivo": "chave_conflitante"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 54,
+        "transacao": "TX0086",
+        "titulo": "00086",
+        "motivo": "chave_conflitante"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 55,
+        "transacao": "TX0088",
+        "titulo": "00088",
+        "motivo": "valor_invalido"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 58,
+        "transacao": "TX0094",
+        "titulo": "00094",
+        "motivo": "duplicata_identica"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 59,
+        "transacao": "TX0096",
+        "titulo": "00096",
+        "motivo": "chave_conflitante"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 60,
+        "transacao": "TX0096",
+        "titulo": "00096",
+        "motivo": "chave_conflitante"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 61,
+        "transacao": "TX0098",
+        "titulo": "00098",
+        "motivo": "valor_invalido"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 64,
+        "transacao": "TX0104",
+        "titulo": "00104",
+        "motivo": "duplicata_identica"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 65,
+        "transacao": "TX0106",
+        "titulo": "00106",
+        "motivo": "chave_conflitante"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 66,
+        "transacao": "TX0106",
+        "titulo": "00106",
+        "motivo": "chave_conflitante"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 67,
+        "transacao": "TX0108",
+        "titulo": "00108",
+        "motivo": "valor_invalido"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 70,
+        "transacao": "TX0114",
+        "titulo": "00114",
+        "motivo": "duplicata_identica"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 71,
+        "transacao": "TX0116",
+        "titulo": "00116",
+        "motivo": "chave_conflitante"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 72,
+        "transacao": "TX0116",
+        "titulo": "00116",
+        "motivo": "chave_conflitante"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 73,
+        "transacao": "TX0118",
+        "titulo": "00118",
+        "motivo": "valor_invalido"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 76,
+        "transacao": "TX0124",
+        "titulo": "00124",
+        "motivo": "duplicata_identica"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 77,
+        "transacao": "TX0126",
+        "titulo": "00126",
+        "motivo": "chave_conflitante"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 78,
+        "transacao": "TX0126",
+        "titulo": "00126",
+        "motivo": "chave_conflitante"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 79,
+        "transacao": "TX0128",
+        "titulo": "00128",
+        "motivo": "valor_invalido"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 82,
+        "transacao": "TX0134",
+        "titulo": "00134",
+        "motivo": "duplicata_identica"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 83,
+        "transacao": "TX0136",
+        "titulo": "00136",
+        "motivo": "chave_conflitante"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 84,
+        "transacao": "TX0136",
+        "titulo": "00136",
+        "motivo": "chave_conflitante"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 85,
+        "transacao": "TX0138",
+        "titulo": "00138",
+        "motivo": "valor_invalido"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 88,
+        "transacao": "TX0144",
+        "titulo": "00144",
+        "motivo": "duplicata_identica"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 89,
+        "transacao": "TX0146",
+        "titulo": "00146",
+        "motivo": "chave_conflitante"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 90,
+        "transacao": "TX0146",
+        "titulo": "00146",
+        "motivo": "chave_conflitante"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 91,
+        "transacao": "TX0148",
+        "titulo": "00148",
+        "motivo": "valor_invalido"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 95,
+        "transacao": "DATA-RUIM",
+        "titulo": "00020",
+        "motivo": "data_invalida"
+      },
+      {
+        "arquivo": "banco_aurora.csv",
+        "linha": 62,
+        "transacao": "TX0087",
+        "titulo": "00087",
+        "motivo": "titulo_cancelado"
+      },
+      {
+        "arquivo": "banco_aurora.csv",
+        "linha": 103,
+        "transacao": "TX0145",
+        "titulo": "00145",
+        "motivo": "titulo_cancelado"
+      },
+      {
+        "arquivo": "banco_aurora.csv",
+        "linha": 108,
+        "transacao": "SEM-TITULO",
+        "titulo": "99999",
+        "motivo": "titulo_inexistente"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 93,
+        "transacao": "CANCELADO",
+        "titulo": "00029",
+        "motivo": "titulo_cancelado"
+      },
+      {
+        "arquivo": "banco_aurora.csv",
+        "linha": 63,
+        "transacao": "TX0087E",
+        "titulo": "00087",
+        "motivo": "estorno_sem_referencia_elegivel"
+      },
+      {
+        "arquivo": "banco_aurora.csv",
+        "linha": 109,
+        "transacao": "SEM-REF",
+        "titulo": "00020",
+        "motivo": "estorno_sem_referencia_elegivel"
+      },
+      {
+        "arquivo": "banco_horizonte.csv",
+        "linha": 94,
+        "transacao": "REF-CONFLITO",
+        "titulo": "00006",
+        "motivo": "estorno_sem_referencia_elegivel"
+      },
+      {
+        "arquivo": "banco_aurora.csv",
+        "linha": 110,
+        "transacao": "EST-EXCESSO",
+        "titulo": "00001",
+        "motivo": "estorno_excessivo"
+      }
+    ]
+  },
+  "atendimento": {
+    "chamados": 36,
+    "atualizacoes": 8,
+    "reteste": 8,
+    "fila_e_reteste": {
+      "S001": {
+        "categoria": "acesso",
+        "prioridade": "critica",
+        "equipe": "plataforma",
+        "prazo_primeira_resposta": "2026-12-04T10:37:00-03:00",
+        "situacao_prazo": "vencido"
+      },
+      "S002": {
+        "categoria": "financeiro",
+        "prioridade": "alta",
+        "equipe": "faturamento",
+        "prazo_primeira_resposta": "2026-12-04T08:00:00-03:00",
+        "situacao_prazo": "respondido_fora_do_prazo"
+      },
+      "S003": {
+        "categoria": "orientacao",
+        "prioridade": "normal",
+        "equipe": "suporte",
+        "prazo_primeira_resposta": "2026-12-05T07:51:00-03:00",
+        "situacao_prazo": "pendente"
+      },
+      "S004": {
+        "categoria": "relatorio",
+        "prioridade": "alta",
+        "equipe": "dados",
+        "prazo_primeira_resposta": "2026-12-04T10:58:00-03:00",
+        "situacao_prazo": "vencido"
+      },
+      "S005": {
+        "categoria": "acesso",
+        "prioridade": "critica",
+        "equipe": "plataforma",
+        "prazo_primeira_resposta": "2026-12-04T07:05:00-03:00",
+        "situacao_prazo": "no_prazo"
+      },
+      "S006": {
+        "categoria": "sugestao",
+        "prioridade": "baixa",
+        "equipe": "produto",
+        "prazo_primeira_resposta": "2026-12-07T05:12:00-03:00",
+        "situacao_prazo": "pendente"
+      },
+      "S007": {
+        "categoria": "financeiro",
+        "prioridade": "alta",
+        "equipe": "faturamento",
+        "prazo_primeira_resposta": "2026-12-04T08:19:00-03:00",
+        "situacao_prazo": "vencido"
+      },
+      "S008": {
+        "categoria": "acesso",
+        "prioridade": "normal",
+        "equipe": "suporte",
+        "prazo_primeira_resposta": "2026-12-05T03:26:00-03:00",
+        "situacao_prazo": "pendente"
+      },
+      "S009": {
+        "categoria": "acesso",
+        "prioridade": "critica",
+        "equipe": "plataforma",
+        "prazo_primeira_resposta": "2026-12-04T03:33:00-03:00",
+        "situacao_prazo": "vencido"
+      },
+      "S010": {
+        "categoria": "relatorio",
+        "prioridade": "normal",
+        "equipe": "suporte",
+        "prazo_primeira_resposta": "2026-12-05T01:40:00-03:00",
+        "situacao_prazo": "no_prazo"
+      },
+      "S011": {
+        "categoria": "acesso",
+        "prioridade": "normal",
+        "equipe": "suporte",
+        "prazo_primeira_resposta": "2026-12-05T00:47:00-03:00",
+        "situacao_prazo": "pendente"
+      },
+      "S012": {
+        "categoria": "financeiro",
+        "prioridade": "alta",
+        "equipe": "faturamento",
+        "prazo_primeira_resposta": "2026-12-04T03:54:00-03:00",
+        "situacao_prazo": "no_prazo"
+      },
+      "S013": {
+        "categoria": "acesso",
+        "prioridade": "normal",
+        "equipe": "suporte",
+        "prazo_primeira_resposta": "2026-12-04T23:01:00-03:00",
+        "situacao_prazo": "pendente"
+      },
+      "S014": {
+        "categoria": "financeiro",
+        "prioridade": "alta",
+        "equipe": "faturamento",
+        "prazo_primeira_resposta": "2026-12-04T02:08:00-03:00",
+        "situacao_prazo": "vencido"
+      },
+      "S015": {
+        "categoria": "orientacao",
+        "prioridade": "normal",
+        "equipe": "suporte",
+        "prazo_primeira_resposta": "2026-12-04T21:15:00-03:00",
+        "situacao_prazo": "no_prazo"
+      },
+      "S016": {
+        "categoria": "orientacao",
+        "prioridade": "normal",
+        "equipe": "suporte",
+        "prazo_primeira_resposta": "2026-12-04T20:22:00-03:00",
+        "situacao_prazo": "pendente"
+      },
+      "S017": {
+        "categoria": "acesso",
+        "prioridade": "normal",
+        "equipe": "suporte",
+        "prazo_primeira_resposta": "2026-12-04T19:29:00-03:00",
+        "situacao_prazo": "pendente"
+      },
+      "S018": {
+        "categoria": "sugestao",
+        "prioridade": "baixa",
+        "equipe": "produto",
+        "prazo_primeira_resposta": "2026-12-06T18:36:00-03:00",
+        "situacao_prazo": "pendente"
+      },
+      "S019": {
+        "categoria": "financeiro",
+        "prioridade": "normal",
+        "equipe": "faturamento",
+        "prazo_primeira_resposta": "2026-12-04T17:43:00-03:00",
+        "situacao_prazo": "pendente"
+      },
+      "S020": {
+        "categoria": "acesso",
+        "prioridade": "normal",
+        "equipe": "suporte",
+        "prazo_primeira_resposta": "2026-12-04T16:50:00-03:00",
+        "situacao_prazo": "no_prazo"
+      },
+      "S021": {
+        "categoria": "acesso",
+        "prioridade": "critica",
+        "equipe": "plataforma",
+        "prazo_primeira_resposta": "2026-12-03T16:57:00-03:00",
+        "situacao_prazo": "vencido"
+      },
+      "S022": {
+        "categoria": "relatorio",
+        "prioridade": "normal",
+        "equipe": "suporte",
+        "prazo_primeira_resposta": "2026-12-04T15:04:00-03:00",
+        "situacao_prazo": "pendente"
+      },
+      "S023": {
+        "categoria": "acesso",
+        "prioridade": "normal",
+        "equipe": "suporte",
+        "prazo_primeira_resposta": "2026-12-04T14:11:00-03:00",
+        "situacao_prazo": "pendente"
+      },
+      "S024": {
+        "categoria": "financeiro",
+        "prioridade": "alta",
+        "equipe": "faturamento",
+        "prazo_primeira_resposta": "2026-12-03T17:18:00-03:00",
+        "situacao_prazo": "vencido"
+      },
+      "S025": {
+        "categoria": "acesso",
+        "prioridade": "critica",
+        "equipe": "plataforma",
+        "prazo_primeira_resposta": "2026-12-03T13:25:00-03:00",
+        "situacao_prazo": "no_prazo"
+      },
+      "S026": {
+        "categoria": "financeiro",
+        "prioridade": "alta",
+        "equipe": "faturamento",
+        "prazo_primeira_resposta": "2026-12-03T15:32:00-03:00",
+        "situacao_prazo": "vencido"
+      },
+      "S027": {
+        "categoria": "orientacao",
+        "prioridade": "normal",
+        "equipe": "suporte",
+        "prazo_primeira_resposta": "2026-12-04T10:39:00-03:00",
+        "situacao_prazo": "vencido"
+      },
+      "S028": {
+        "categoria": "relatorio",
+        "prioridade": "alta",
+        "equipe": "dados",
+        "prazo_primeira_resposta": "2026-12-03T13:46:00-03:00",
+        "situacao_prazo": "vencido"
+      },
+      "S029": {
+        "categoria": "acesso",
+        "prioridade": "normal",
+        "equipe": "suporte",
+        "prazo_primeira_resposta": "2026-12-04T08:53:00-03:00",
+        "situacao_prazo": "vencido"
+      },
+      "S030": {
+        "categoria": "sugestao",
+        "prioridade": "baixa",
+        "equipe": "produto",
+        "prazo_primeira_resposta": "2026-12-06T08:00:00-03:00",
+        "situacao_prazo": "no_prazo"
+      },
+      "S031": {
+        "categoria": "financeiro",
+        "prioridade": "normal",
+        "equipe": "faturamento",
+        "prazo_primeira_resposta": "2026-12-04T07:07:00-03:00",
+        "situacao_prazo": "vencido"
+      },
+      "S032": {
+        "categoria": "acesso",
+        "prioridade": "normal",
+        "equipe": "suporte",
+        "prazo_primeira_resposta": "2026-12-04T06:14:00-03:00",
+        "situacao_prazo": "vencido"
+      },
+      "S033": {
+        "categoria": "acesso",
+        "prioridade": "normal",
+        "equipe": "suporte",
+        "prazo_primeira_resposta": "2026-12-04T05:21:00-03:00",
+        "situacao_prazo": "vencido"
+      },
+      "S034": {
+        "categoria": "relatorio",
+        "prioridade": "normal",
+        "equipe": "suporte",
+        "prazo_primeira_resposta": "2026-12-04T04:28:00-03:00",
+        "situacao_prazo": "vencido"
+      },
+      "S035": {
+        "categoria": "acesso",
+        "prioridade": "normal",
+        "equipe": "suporte",
+        "prazo_primeira_resposta": "2026-12-04T03:35:00-03:00",
+        "situacao_prazo": "no_prazo"
+      },
+      "S036": {
+        "categoria": "financeiro",
+        "prioridade": "alta",
+        "equipe": "faturamento",
+        "prazo_primeira_resposta": "2026-12-03T06:42:00-03:00",
+        "situacao_prazo": "vencido"
+      },
+      "R001": {
+        "categoria": "acesso",
+        "prioridade": "critica",
+        "equipe": "plataforma",
+        "prazo_primeira_resposta": "2026-12-04T11:40:00-03:00",
+        "situacao_prazo": "pendente"
+      },
+      "R002": {
+        "categoria": "acesso",
+        "prioridade": "normal",
+        "equipe": "suporte",
+        "prazo_primeira_resposta": "2026-12-05T10:20:00-03:00",
+        "situacao_prazo": "pendente"
+      },
+      "R003": {
+        "categoria": "financeiro",
+        "prioridade": "alta",
+        "equipe": "faturamento",
+        "prazo_primeira_resposta": "2026-12-04T14:00:00-03:00",
+        "situacao_prazo": "pendente"
+      },
+      "R004": {
+        "categoria": "orientacao",
+        "prioridade": "normal",
+        "equipe": "suporte",
+        "prazo_primeira_resposta": "2026-12-05T09:40:00-03:00",
+        "situacao_prazo": "pendente"
+      },
+      "R005": {
+        "categoria": "sugestao",
+        "prioridade": "baixa",
+        "equipe": "produto",
+        "prazo_primeira_resposta": "2026-12-07T09:20:00-03:00",
+        "situacao_prazo": "pendente"
+      },
+      "R006": {
+        "categoria": "relatorio",
+        "prioridade": "alta",
+        "equipe": "dados",
+        "prazo_primeira_resposta": "2026-12-04T13:00:00-03:00",
+        "situacao_prazo": "pendente"
+      },
+      "R007": {
+        "categoria": "financeiro",
+        "prioridade": "normal",
+        "equipe": "faturamento",
+        "prazo_primeira_resposta": "2026-12-05T08:40:00-03:00",
+        "situacao_prazo": "pendente"
+      },
+      "R008": {
+        "categoria": "acesso",
+        "prioridade": "critica",
+        "equipe": "plataforma",
+        "prazo_primeira_resposta": "2026-12-04T09:20:00-03:00",
+        "situacao_prazo": "vencido"
+      }
+    }
+  }
+}

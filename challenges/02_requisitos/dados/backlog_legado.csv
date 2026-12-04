@@ -1,0 +1,17 @@
+item_id,titulo,fonte_original
+BL-01,Comprovante opcional ate cem reais,UI-01
+BL-02,Diretor apenas acima de mil reais,MSG-01
+BL-03,Gestor aprova a propria despesa ate duzentos,ANT-03
+BL-04,Urgente vai para pagamento sem aprovacao,MSG-05
+BL-05,Solicitante acompanha seus estados,ATA-01
+BL-06,Editar valor depois de aprovado,MSG-07
+BL-07,Reenviar apaga a rejeicao anterior,UI-06
+BL-08,Aceitar dolar com cotacao escolhida pelo usuario,MSG-09
+BL-09,Todos do centro de custo veem comprovantes,UI-05
+BL-10,Pagamento automatico ao aprovar,UI-03
+BL-11,Trinta dias uteis para enviar despesa,MSG-13
+BL-12,Excluir comprovante com hash repetido,MSG-15
+BL-13,Substituto automatico nas ferias,ATA-03
+BL-14,Prometer pagamento em dois dias uteis,MSG-17
+BL-15,Exportacao CSV manual pelo Financeiro,ATA-10
+BL-16,Registrar autor e data de transicao,POL-08

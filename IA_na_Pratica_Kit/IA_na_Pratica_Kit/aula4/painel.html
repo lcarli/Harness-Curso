@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="pt-BR" data-palette="aula3">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raio-X da Aurora · Aula 4</title>
+<script>
+  (() => {
+    const param = new URLSearchParams(window.location.search).get("scoutTheme");
+    const theme =
+      param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --cp-bg: #f7f4ef;
+  --cp-bg-elevated: #fcfbf8;
+  --cp-surface: #ffffff;
+  --cp-surface-soft: #f5f5f5;
+  --cp-border: #dedede;
+  --cp-border-strong: #919191;
+  --cp-text: #242424;
+  --cp-text-muted: #5c5c5c;
+  --cp-text-soft: #6f6f6f;
+  --cp-accent: #b11f4b;
+  --cp-accent-hover: #9a1a41;
+  --cp-accent-soft: rgba(177, 31, 75, 0.08);
+  --cp-accent-fg: #ffffff;
+  --cp-success: #16a34a;
+  --cp-danger: #dc2626;
+  --cp-warning: #f59e0b;
+  --cp-link: #0078d4;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+  --cp-overlay: rgba(255, 255, 255, 0.8);
+  --cp-panel: rgba(255, 255, 255, 0.86);
+  --cp-panel-strong: rgba(255, 255, 255, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.55);
+  --cp-highlight: rgba(177, 31, 75, 0.12);
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --cp-bg: #3d3b3a;
+  --cp-bg-elevated: #343231;
+  --cp-surface: #292929;
+  --cp-surface-soft: #2e2e2e;
+  --cp-border: #474747;
+  --cp-border-strong: #5f5f5f;
+  --cp-text: #dedede;
+  --cp-text-muted: #919191;
+  --cp-text-soft: #b0b0b0;
+  --cp-accent: #fd8ea1;
+  --cp-accent-hover: #fb7b91;
+  --cp-accent-soft: rgba(253, 142, 161, 0.14);
+  --cp-accent-fg: #1a1a1a;
+  --cp-success: #4ade80;
+  --cp-danger: #f87171;
+  --cp-warning: #fbbf24;
+  --cp-link: #4da6ff;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+  --cp-overlay: rgba(41, 41, 41, 0.88);
+  --cp-panel: rgba(41, 41, 41, 0.72);
+  --cp-panel-strong: rgba(41, 41, 41, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.04);
+  --cp-highlight: rgba(253, 142, 161, 0.12);
+}
+html[data-palette="aula3"] {
+  --cp-bg: #f4f6fa;
+  --cp-bg-elevated: #eef1f5;
+  --cp-surface: #ffffff;
+  --cp-surface-soft: #eef1f5;
+  --cp-border: #c5ceda;
+  --cp-border-strong: #9fb3cc;
+  --cp-text: #14202e;
+  --cp-text-muted: #4a5568;
+  --cp-text-soft: #686e77;
+  --cp-accent: #0f6cbd;
+  --cp-accent-hover: #0b1b33;
+  --cp-accent-soft: #dce9f7;
+  --cp-accent-fg: #ffffff;
+  --cp-warning: #ffb900;
+  --cp-link: #0f6cbd;
+  --cp-highlight: #dce9f7;
+  --cp-brand-bg: #0b1b33;
+  --cp-brand-fg: #ffffff;
+  --cp-brand-muted: #afc3dd;
+  --cp-brand-border: #4a5568;
+}
+html[data-palette="aula3"][data-theme="dark"] {
+  --cp-bg: #0b1b33;
+  --cp-bg-elevated: #14202e;
+  --cp-surface: #14202e;
+  --cp-surface-soft: #0b1b33;
+  --cp-border: #4a5568;
+  --cp-border-strong: #9fb3cc;
+  --cp-text: #ffffff;
+  --cp-text-muted: #afc3dd;
+  --cp-text-soft: #9fb3cc;
+  --cp-accent-soft: #0b1b33;
+  --cp-link: #afc3dd;
+  --cp-highlight: #14202e;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--cp-bg); color: var(--cp-text); font: 14px/1.55 "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif; }
+button, input, select, textarea { font: inherit; }
+button, select, input, textarea { border: 1px solid var(--cp-border); border-radius: 0.625rem; color: var(--cp-text); background: var(--cp-surface); }
+button { cursor: pointer; padding: 8px 14px; font-size: 13px; font-weight: 600; }
+button:hover { background: var(--cp-surface-soft); border-color: var(--cp-border-strong); }
+button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--cp-link); outline-offset: 3px; }
+button:disabled { opacity: .45; cursor: default; }
+button.primary { background: var(--cp-accent); border-color: var(--cp-accent); color: var(--cp-accent-fg); }
+button.primary:hover { background: var(--cp-accent-hover); }
+button.quiet { background: none; border-color: transparent; color: var(--cp-text-muted); }
+button.quiet:hover { color: var(--cp-text); background: var(--cp-surface-soft); }
+.app-header { min-height: 60px; padding: 12px 32px; display: flex; justify-content: space-between; gap: 24px; align-items: center; border-bottom: 1px solid var(--cp-brand-border, var(--cp-border)); background: var(--cp-brand-bg, var(--cp-surface)); color: var(--cp-brand-fg, var(--cp-text)); }
+.app-header .quiet { color: var(--cp-brand-muted, var(--cp-text-muted)); }
+.app-header .quiet:hover { color: var(--cp-brand-fg, var(--cp-text)); background: var(--cp-accent); }
+.brand { display: flex; align-items: baseline; gap: 20px; }
+.brand-name { font-size: 18px; font-weight: 650; letter-spacing: -.4px; }
+.brand-context { border-left: 1px solid var(--cp-brand-border, var(--cp-border)); padding-left: 20px; font-size: 13px; color: var(--cp-brand-muted, var(--cp-text-muted)); }
+.header-actions { display: flex; gap: 16px; align-items: center; }
+.local-label { font-size: 12px; color: var(--cp-brand-muted, var(--cp-text-muted)); }
+.layout { max-width: 1680px; margin: auto; padding: 28px 32px 24px; }
+.page-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 16px; }
+.breadcrumb { color: var(--cp-text-muted); font-size: 12px; margin-bottom: 8px; }
+h1 { margin: 0 0 4px; font-size: 26px; font-weight: 600; letter-spacing: -.6px; }
+h2 { font-size: 15px; font-weight: 600; margin: 0; }
+h3 { font-size: 14px; font-weight: 600; margin: 0 0 8px; }
+p { margin: 0 0 12px; }
+.page-description { color: var(--cp-text-muted); margin: 0; font-size: 13px; }
+.muted, small { color: var(--cp-text-muted); }
+.badge { border: 1px solid var(--cp-border); border-radius: 0.625rem; padding: 2px 8px; font-size: 11px; font-weight: 500; white-space: nowrap; color: var(--cp-text-muted); }
+.mode { display: inline-flex; gap: 7px; align-items: center; padding: 5px 10px; font-size: 11px; letter-spacing: .3px; background: var(--cp-surface); }
+.mode::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--cp-border-strong); }
+.mode.real::before { background: var(--cp-success); }
+.mode.simulado::before { background: var(--cp-accent); }
+html[data-palette="aula3"] .mode.simulado { background: var(--cp-warning); border-color: var(--cp-warning); color: var(--cp-brand-bg); }
+html[data-palette="aula3"] .mode.simulado::before { background: var(--cp-brand-bg); }
+.notice { margin-bottom: 20px; color: var(--cp-text-muted); font-size: 12px; }
+.workspace { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); border: 1px solid var(--cp-border); border-radius: 16px; background: var(--cp-surface); }
+.conversation, .inspector { min-width: 0; }
+.conversation { border-right: 1px solid var(--cp-border); }
+.section { padding: 24px; }
+.section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.section-meta { color: var(--cp-text-muted); font-size: 11px; }
+label { display: block; min-width: 0; font-size: 12px; font-weight: 600; color: var(--cp-text-muted); margin-bottom: 16px; }
+label select, label textarea, label input { display: block; width: 100%; min-width: 0; margin-top: 6px; padding: 9px 12px; font-size: 13px; font-weight: 400; color: var(--cp-text); }
+textarea { resize: vertical; min-height: 112px; line-height: 1.65; }
+.configuration { display: grid; grid-template-columns: minmax(0, 1fr) 112px; gap: 16px; }
+.configuration:has(#k-label[hidden]) { grid-template-columns: minmax(0, 1fr); }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.buttons { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 16px; border-top: 1px solid var(--cp-border); }
+.examples { display: flex; gap: 8px 14px; align-items: baseline; margin: 0 0 20px; }
+.examples-label { font-size: 11px; color: var(--cp-text-muted); padding-top: 4px; }
+.presets { display: flex; gap: 0 16px; flex-wrap: wrap; }
+.presets button { border: 0; border-radius: 0; padding: 4px 0; font-size: 12px; font-weight: 400; color: var(--cp-text-muted); background: none; text-align: left; }
+.presets button:hover { color: var(--cp-text); text-decoration: underline; text-underline-offset: 3px; }
+.legend { margin: 0 0 20px; font-size: 12px; line-height: 1.65; color: var(--cp-text-muted); }
+.status { min-height: 36px; color: var(--cp-text-muted); margin-top: 12px; font-size: 12px; }
+.answer-section { border-top: 1px solid var(--cp-border); min-height: 220px; }
+.error { color: var(--cp-danger); }
+.answer { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.8; }
+.empty { color: var(--cp-text-muted); font-size: 13px; }
+.answer.empty { max-width: 360px; padding: 8px 0 24px; }
+.inspector { padding: 24px; }
+.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 24px; padding-bottom: 20px; border-bottom: 1px solid var(--cp-border); }
+.metric { min-width: 0; padding: 0 16px; border-right: 1px solid var(--cp-border); }
+.metric:first-child { padding-left: 0; }
+.metric:last-child { padding-right: 0; border-right: 0; }
+.metric strong { display: block; font-size: 22px; line-height: 1.4; font-weight: 500; font-variant-numeric: tabular-nums; }
+.metric span { font-size: 11px; color: var(--cp-text-muted); }
+.rail { display: flex; gap: 4px; margin-bottom: 16px; counter-reset: stage; }
+.rail span { flex: 1; min-width: 0; border-top: 2px solid var(--cp-border); padding-top: 8px; font-size: 11px; color: var(--cp-text-muted); }
+.rail span::before { counter-increment: stage; content: counter(stage) ". "; font-variant-numeric: tabular-nums; }
+.rail span.active { color: var(--cp-text); border-color: var(--cp-accent); }
+.tabbar { display: flex; gap: 20px; border-bottom: 1px solid var(--cp-border); margin-bottom: 16px; }
+.tabbar button { padding: 12px 0; border: 0; border-bottom: 2px solid transparent; border-radius: 0; font-size: 12px; font-weight: 500; color: var(--cp-text-muted); white-space: nowrap; background: none; }
+.tabbar button:hover { color: var(--cp-text); }
+.tabbar button[aria-selected="true"] { color: var(--cp-text); border-bottom-color: var(--cp-accent); }
+#pane { min-height: 280px; }
+#pane > .empty { max-width: 290px; margin: 72px auto; text-align: center; line-height: 1.8; }
+.event { border-bottom: 1px solid var(--cp-border); }
+.event summary { cursor: pointer; padding: 14px 0; display: flex; gap: 12px; align-items: center; list-style: none; }
+.event summary::-webkit-details-marker { display: none; }
+.event summary::before { content: ""; flex: 0 0 5px; height: 5px; border-right: 1px solid var(--cp-text-muted); border-bottom: 1px solid var(--cp-text-muted); transform: rotate(-45deg); margin: 0 4px 0 2px; }
+.event[open] > summary::before { transform: rotate(45deg); }
+.event summary strong { flex: 1; min-width: 0; font-size: 12px; font-weight: 500; }
+.event .detail { padding: 0 0 16px 28px; }
+.number { color: var(--cp-text-muted); font: 11px Consolas, "Courier New", Courier, monospace; }
+pre { padding: 16px; background: var(--cp-surface-soft); border: 1px solid var(--cp-border); border-radius: 0.625rem; white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.7 Consolas, "Courier New", Courier, monospace; max-height: 480px; overflow: auto; margin: 0; }
+.chunk { border-bottom: 1px solid var(--cp-border); padding: 16px 0; margin-bottom: 8px; }
+.chunk.selected { border-left: 2px solid var(--cp-accent); padding-left: 16px; }
+.chunk-head { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+.chunk-head strong { flex: 1; font-size: 13px; font-weight: 600; }
+.chunk-text { white-space: pre-wrap; font-size: 13px; line-height: 1.75; }
+.table-scroll { width: 100%; overflow-x: auto; margin-bottom: 16px; }
+table { width: 100%; min-width: 420px; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--cp-border); text-align: left; }
+th { font-weight: 600; color: var(--cp-text-muted); background: var(--cp-surface-soft); }
+.footnote { font-size: 11px; color: var(--cp-text-muted); margin-top: 16px; overflow-wrap: anywhere; }
+.inspector-note { padding-top: 16px; border-top: 1px solid var(--cp-border); }
+.workspace-footer { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding-top: 16px; color: var(--cp-text-muted); font-size: 11px; }
+.workspace-footer .footnote { margin: 0; }
+.reference { flex: 0 0 auto; max-width: 360px; }
+.reference summary { cursor: pointer; text-align: right; }
+.reference-content { padding-top: 12px; font-size: 12px; }
+.reference-content p:last-child { margin-bottom: 0; }
+.viewbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; border-bottom: 1px solid var(--cp-border); margin: 20px 0 16px; }
+.viewbar button { padding: 10px 0; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; color: var(--cp-text-muted); }
+.viewbar button[aria-pressed="true"] { color: var(--cp-text); border-bottom-color: var(--cp-accent); }
+.download { margin-left: auto; font-size: 12px; color: var(--cp-link); text-decoration: none; padding: 8px 0; }
+.download:hover { text-decoration: underline; }
+.comparison-form { border: 1px solid var(--cp-border); border-radius: 16px; background: var(--cp-surface); padding: 24px; margin-bottom: 20px; }
+.comparison-configuration { display: grid; grid-template-columns: minmax(0, 1fr) 140px; gap: 16px; max-width: 700px; }
+.comparison-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+.comparison-card { min-width: 0; border: 1px solid var(--cp-border); border-radius: 16px; background: var(--cp-surface); padding: 24px; }
+.comparison-card h3 { margin-top: 20px; }
+.comparison-card .answer { font-size: 13px; }
+.comparison-card .empty { margin: 24px 0; }
+.comparison-excerpts { max-height: 24rem; overflow: auto; }
+.comparison-stats { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; padding: 16px 0; margin-bottom: 16px; border-top: 1px solid var(--cp-border); border-bottom: 1px solid var(--cp-border); }
+.comparison-stats strong { display: block; font-size: 22px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.comparison-stats span { display: block; color: var(--cp-text-muted); font-size: 11px; }
+.comparison-summary { margin: 20px 0; font-size: 13px; color: var(--cp-text-muted); }
+@media (max-width: 900px) { .comparison-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .comparison-form, .comparison-card { padding: 20px 16px; } .comparison-configuration { grid-template-columns: minmax(0, 1fr) 96px; gap: 12px; } .viewbar { column-gap: 16px; } .download { margin-left: 0; width: 100%; } }
+[hidden] { display: none !important; }
+@media (min-width: 1100px) { .inspector { position: sticky; top: 16px; align-self: start; max-height: calc(100vh - 32px); overflow: auto; } }
+@media (max-width: 1100px) { .tabbar { gap: 14px; } }
+@media (max-width: 900px) { .workspace { grid-template-columns: minmax(0, 1fr); } .conversation { border-right: 0; } .inspector { border-top: 1px solid var(--cp-border); } .workspace-footer { flex-direction: column; gap: 12px; } .reference { max-width: 100%; } .reference summary { text-align: left; } }
+@media (max-width: 600px) { .app-header { padding: 12px 16px; } .brand { gap: 12px; } .brand-context { padding-left: 12px; } .local-label { display: none; } .layout { padding: 20px 16px; } .page-heading { gap: 12px; align-items: start; } h1 { font-size: 23px; } .page-description { max-width: 240px; } .section, .inspector { padding: 20px 16px; } .configuration { grid-template-columns: minmax(0, 1fr) 96px; gap: 12px; } .examples { display: block; } .examples-label { display: block; margin-bottom: 4px; } .metrics { margin-bottom: 20px; } .metric { padding: 0 12px; } .metric strong { font-size: 20px; } .tabbar { gap: 16px; overflow-x: auto; } .rail { gap: 3px; } .rail span { font-size: 10px; } .grid2 { grid-template-columns: minmax(0, 1fr); gap: 0; } .event summary { gap: 8px; } .event .detail { padding-left: 0; } .section-meta { font-size: 10px; } }
+</style>
+</head>
+<body>
+<header class="app-header">
+  <div class="brand"><span class="brand-name">Aurora</span><span class="brand-context">Laboratório</span></div>
+  <div class="header-actions"><span class="local-label">Ambiente local</span><button id="theme" class="quiet" type="button" aria-label="Alternar tema">Claro / escuro</button></div>
+</header>
+<main class="layout">
+  <div class="page-heading">
+    <div><div class="breadcrumb">Aula 04 / Raio-X da Aurora</div><h1>Fontes e integrações</h1><p class="page-description">Consultas, evidências e contexto de cada resposta.</p></div>
+    <span id="mode" class="badge mode">CONECTANDO</span>
+  </div>
+  <nav class="viewbar" aria-label="Área do laboratório"><button data-view="explore" aria-pressed="true">Consultas</button><button data-view="compare" aria-pressed="false">Comparar contexto</button><a class="download" href="/downloads/laboratorio.zip" download="aurora-lab-aula4.zip">Baixar laboratório (.zip)</a></nav>
+  <div class="notice" id="notice">Carregando configuração local…</div>
+  <div id="explore-view">
+  <div class="workspace">
+  <div class="conversation">
+    <section class="section" aria-labelledby="question-title">
+      <div class="section-heading"><h2 id="question-title">Consulta</h2><span class="section-meta">Configuração da execução</span></div>
+      <div class="configuration">
+        <label>Cenário<select id="scenario" aria-describedby="scenario-info">
+          <option value="sem-fonte">Sem consulta</option>
+          <option value="web">Web · Página pública</option>
+          <option value="mcp">MCP · Estoque</option>
+          <option value="rag" selected>RAG · Manual interno</option>
+          <option value="automatico">Automático · Escolha de ferramentas</option>
+        </select></label>
+        <label id="k-label">Trechos (máx.)<select id="top-k"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+      </div>
+      <div class="legend" id="scenario-info"></div>
+      <label id="url-label" hidden>Página pública permitida<select id="web-url"></select></label>
+      <label>Pergunta<textarea id="question">Qual a antecedência e o sinal para encomendas acima de 50 unidades?</textarea></label>
+      <div class="examples"><span class="examples-label">Exemplos</span><div class="presets" id="presets"></div></div>
+      <div class="buttons"><button id="start" class="primary" disabled>Preparar pergunta</button><button id="step" disabled>Próxima etapa</button><button id="all" class="quiet" disabled>Executar tudo</button></div>
+      <div id="status" class="status" role="status" aria-live="polite">O modo simulado funciona sem credenciais.</div>
+    </section>
+    <section class="section answer-section" aria-labelledby="answer-title"><div class="section-heading"><h2 id="answer-title">Resposta</h2><span class="section-meta">Aurora · Café Aurora</span></div><div id="answer" class="answer empty" aria-live="polite">Prepare uma pergunta e avance pelas etapas para gerar a resposta.</div><div id="answer-note" class="footnote"></div></section>
+  </div>
+  <section class="inspector" aria-labelledby="inspector-title">
+    <div class="section-heading"><h2 id="inspector-title">Inspetor de execução</h2><span class="section-meta" id="inspector-status">Aguardando pergunta</span></div>
+    <div class="metrics"><div class="metric"><strong id="metric-calls">0</strong><span>chamadas ao modelo</span></div><div class="metric"><strong id="metric-tools">0</strong><span>consultas executadas</span></div><div class="metric"><strong id="metric-tokens">—</strong><span id="metric-token-label">tokens de entrada + saída</span></div></div>
+    <div class="rail" id="rail"><span>Pergunta</span><span>Solicitação</span><span>Consulta</span><span>Contexto</span><span>Resposta</span></div>
+    <nav class="tabbar" role="tablist" aria-label="Detalhes"><button role="tab" data-tab="timeline" aria-selected="true">Linha do tempo</button><button role="tab" data-tab="rag" aria-selected="false">RAG por dentro</button><button role="tab" data-tab="context" aria-selected="false">Contexto</button><button role="tab" data-tab="tokens" aria-selected="false">Tokens e API</button></nav>
+    <div id="pane"><p class="empty">Os eventos de cada etapa aparecerão aqui.</p></div>
+    <div class="footnote inspector-note">Registro de chamadas e resultados. Não representa o raciocínio interno do modelo.</div>
+  </section>
+  </div>
+  <footer class="workspace-footer">
+    <div id="provider" class="footnote"></div>
+    <details class="reference"><summary>Sobre Web, MCP e RAG</summary><div class="reference-content"><p><strong>Web</strong> é uma fonte externa. <strong>MCP</strong> é um protocolo de integração. <strong>RAG</strong> recupera conteúdo para fundamentar a geração.</p><p>Eles podem se combinar: um servidor MCP também pode oferecer uma ferramenta RAG. Aqui são separados para a demonstração.</p></div></details>
+  </footer>
+  </div>
+  <section id="compare-view" hidden aria-label="Comparação de estratégias sobre o mesmo PDF">
+    <div class="comparison-form">
+      <div class="section-heading"><h2>Mesmo PDF, mesma pergunta</h2><span class="section-meta">Duas execuções independentes</span></div>
+      <p class="legend">Os dois caminhos usam MCP no modo real. À esquerda, o documento completo; à direita, recuperação RAG. O modelo e o catálogo de duas ferramentas são os mesmos. A estratégia é definida pelo apresentador.</p>
+      <div class="comparison-configuration"><label>Documento<select id="compare-document"><option value="base">Manual base · 24 páginas</option><option value="extenso">Manual extenso · 120 páginas</option></select></label><label>Trechos RAG<select id="compare-k"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label></div>
+      <label>Pergunta<textarea id="compare-question">Qual a antecedência e o sinal para encomendas acima de 50 unidades?</textarea></label>
+      <div class="buttons"><button id="compare-start" class="primary" disabled>Preparar comparação</button><button id="compare-step" disabled>Próxima etapa</button><button id="compare-all" class="quiet" disabled>Executar comparação</button></div>
+      <div class="status" id="compare-status" role="status" aria-live="polite">Prepare a comparação e avance até os resultados das ferramentas antes de gerar as respostas.</div>
+      <p class="footnote" id="compare-mode"></p>
+    </div>
+    <div id="compare-summary" class="comparison-summary" aria-live="polite">Caracteres não são tokens. O painel separa o tamanho do resultado e os tokens de entrada de todas as chamadas.</div>
+    <div class="comparison-grid"><section class="comparison-card" id="compare-full" aria-label="Documento completo"></section><section class="comparison-card" id="compare-rag" aria-label="Trechos recuperados"></section></div>
+  </section>
+</main>
+<script>
+const $ = (selector) => document.querySelector(selector);
+const explicitTheme = new URLSearchParams(location.search).get("scoutTheme");
+if (["light", "dark"].includes(explicitTheme)) document.documentElement.dataset.theme = explicitTheme;
+let state = null, config = null, tab = "timeline", busy = false, auto = false, autoTimer = null;
+let comparison = null, compareBusy = false, compareAuto = false, compareTimer = null;
+const info = {
+  "sem-fonte": "Nenhum arquivo, página ou ferramenta é enviado. O modelo deve reconhecer o que não consegue verificar.",
+  web: "A fonte é definida por você. Mostramos a leitura de uma URL, não um mecanismo de busca na internet.",
+  mcp: "Um servidor MCP local oferece consultar_estoque. Dados do café são fictícios; no modo real, o protocolo e a leitura do CSV são reais.",
+  rag: "O manual é dividido em trechos. Uma busca lexical seleciona os mais pontuados; apenas os selecionados chegam ao modelo. Não usamos embeddings.",
+  automatico: "No modo real, o modelo escolhe as ferramentas e pode combinar fontes. No modo simulado, essa escolha segue regras didáticas."
+};
+const presets = [
+  ["Regra de encomenda", "rag", "Qual a antecedência e o sinal para encomendas acima de 50 unidades?"],
+  ["Estoque para 30", "mcp", "Temos pão de queijo em estoque para atender 30 pessoas?"],
+  ["Consultar a web", "web", "Leia a página escolhida e explique o que é MCP e o papel do cliente e do servidor."],
+  ["Combinar fontes", "automatico", "Temos estoque para 60 pessoas, um pão de queijo por pessoa? Qual é a regra de antecedência e sinal para encomendar o que faltar?"],
+  ["Não está no manual", "rag", "Quem desenhou o logotipo?"],
+];
+function node(tag, text, cls) { const el = document.createElement(tag); if (text !== undefined) el.textContent = text; if (cls) el.className = cls; return el; }
+function jsonView(data) { return node("pre", JSON.stringify(data, null, 2)); }
+function message(text) { return node("p", text, "empty"); }
+async function api(path, body) {
+  const response = await fetch(path, body === undefined ? {} : {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.erro || "O servidor recusou o pedido.");
+  return data;
+}
+function scenarioChanged() {
+  const scenario = $("#scenario").value;
+  $("#scenario-info").textContent = info[scenario];
+  $("#url-label").hidden = !["web", "automatico"].includes(scenario);
+  $("#k-label").hidden = !["rag", "automatico"].includes(scenario);
+}
+function invalidate() {
+  auto = false; clearTimeout(autoTimer); state = null; draw();
+  status("Seleção alterada. Prepare a pergunta para iniciar uma execução independente.");
+}
+function controls() {
+  const done = !state || ["concluido", "erro"].includes(state.status);
+  $("#start").disabled = busy || !config;
+  $("#step").disabled = busy || done || auto;
+  $("#all").disabled = busy && !auto || done;
+  $("#all").textContent = auto ? "Pausar após etapa" : "Executar tudo";
+  for (const id of ["#scenario", "#web-url", "#top-k", "#question"]) $(id).disabled = busy || auto;
+  for (const b of document.querySelectorAll("#presets button")) b.disabled = busy || auto;
+  for (const b of document.querySelectorAll("[data-view]")) b.disabled = busy || auto || compareBusy || compareAuto;
+}
+function status(text, error = false) { $("#status").textContent = text; $("#status").classList.toggle("error", error); }
+function metrics() {
+  const calls = state?.chamadas || [], sources = state?.fontes || [];
+  $("#metric-calls").textContent = calls.length;
+  $("#metric-tools").textContent = sources.length;
+  const known = calls.length && calls.every(c => c.entrada != null && c.saida != null);
+  const total = calls.reduce((sum, c) => sum + (c.entrada || 0) + (c.saida || 0), 0);
+  $("#metric-tokens").textContent = known ? total.toLocaleString("pt-BR") : "—";
+  $("#metric-token-label").textContent = calls.some(c => c.estimado) ? "tokens estimados (simulação)" : "tokens informados pelo provedor";
+  const types = (state?.eventos || []).map(e => e.tipo);
+  const flags = [!!state, types.includes("decisao"), !!sources.length, types.includes("contexto"), types.includes("resposta")];
+  [...$("#rail").children].forEach((el, i) => el.classList.toggle("active", flags[i]));
+}
+function drawTimeline(pane) {
+  if (!state) return pane.append(message("Prepare uma pergunta para começar."));
+  for (const event of state.eventos) {
+    const details = node("details", undefined, "event");
+    details.open = event.n === state.eventos.length;
+    const summary = node("summary");
+    summary.append(node("span", String(event.n).padStart(2, "0"), "number"), node("strong", event.titulo), node("span", event.origem, "badge"));
+    const content = node("div", undefined, "detail"); content.append(jsonView(event.detalhes));
+    details.append(summary, content); pane.append(details);
+  }
+}
+function drawRag(pane) {
+  const events = (state?.eventos || []).filter(e => e.tipo === "rag");
+  if (!events.length) return pane.append(message("Execute a consulta RAG para ver os trechos, os pontos e a seleção."));
+  const result = events.at(-1).detalhes;
+  pane.append(node("h3", result.arquivo), node("p", result.metodo, "muted"), node("p", `Consulta normalizada: ${result.termos_consulta.join(", ") || "(sem termos)"}`, "muted"));
+  pane.append(node("p", `${result.selecionados.length} de ${result.candidatos.length} trechos selecionados. Pontos contam prefixos em comum, não probabilidade nem similaridade vetorial.`, "legend"));
+  const selected = new Set(result.selecionados.map(t => t.id));
+  for (const chunk of result.candidatos) {
+    const card = node("div", undefined, "chunk" + (selected.has(chunk.id) ? " selected" : ""));
+    const head = node("div", undefined, "chunk-head");
+    head.append(node("strong", `${chunk.id} · ${chunk.secao}`), node("span", `${chunk.pontos} pontos`, "badge"));
+    if (selected.has(chunk.id)) head.append(node("span", "ENVIADO AO MODELO", "badge"));
+    card.append(head, node("div", chunk.texto, "chunk-text"), node("div", `Correspondências: ${chunk.termos.join(", ") || "nenhuma"}`, "footnote"));
+    pane.append(card);
+  }
+}
+function drawContext(pane) {
+  const event = (state?.eventos || []).filter(e => e.tipo === "contexto").at(-1);
+  if (!event) return pane.append(message("Avance até Contexto. Você verá as mensagens e os resultados das ferramentas antes da próxima chamada."));
+  pane.append(node("p", event.detalhes.nota, "legend"), jsonView(event.detalhes.messages));
+}
+function drawTokens(pane) {
+  const calls = state?.chamadas || [];
+  if (!calls.length) return pane.append(message("Nenhuma chamada ao modelo nesta execução, por enquanto."));
+  const table = node("table"), head = node("tr");
+  for (const label of ["Chamada", "Entrada", "Saída", "Tempo", "Medição"]) head.append(node("th", label));
+  const thead = node("thead"); thead.append(head); table.append(thead); const tbody = node("tbody");
+  calls.forEach((c, i) => {const row = node("tr"); for (const value of [i + 1, c.entrada ?? "não informado", c.saida ?? "não informado", c.ms == null ? "—" : `${c.ms} ms`, c.estimado ? "estimativa" : "provedor"]) row.append(node("td", value)); tbody.append(row);});
+  table.append(tbody); const tableScroll = node("div", undefined, "table-scroll"); tableScroll.append(table); pane.append(tableScroll);
+  pane.append(node("p", "Inclui chamadas de seleção de ferramentas e de geração. O provedor pode não informar usage. Conteúdo recuperado aumenta os tokens; RAG não reduz custo automaticamente.", "legend"));
+  const prices = node("div", undefined, "grid2");
+  for (const [id, label] of [["price-in", "Preço de entrada / 1 milhão (US$)"], ["price-out", "Preço de saída / 1 milhão (US$)"]]) {
+    const field = node("label", label), input = node("input"); input.type = "number"; input.id = id; input.min = "0"; input.step = "0.01"; input.placeholder = "Consulte o preço atual"; field.append(input); prices.append(field);
+  }
+  const cost = node("p", "Informe ambos os preços para estimar o custo.", "footnote");
+  const update = () => {
+    const a = $("#price-in").value, b = $("#price-out").value;
+    if (!a || !b || calls.some(c => c.entrada == null || c.saida == null)) {cost.textContent = "São necessários preços e tokens de todas as chamadas."; return;}
+    const amount = calls.reduce((sum,c) => sum + c.entrada * Number(a) + c.saida * Number(b),0) / 1e6;
+    cost.textContent = `Estimativa sem descontos de cache: US$ ${amount.toFixed(6)}. Não é uma fatura.`;
+  };
+  pane.append(prices, cost); for (const input of prices.querySelectorAll("input")) input.addEventListener("input", update);
+  calls.forEach((c, i) => {const detail = node("details", undefined, "event"); detail.append(node("summary", `Chamada ${i + 1} · ${c.modelo}`)); const body = node("div", undefined, "detail"); body.append(jsonView({pedido: c.pedido, resposta: c.resposta})); detail.append(body); pane.append(detail);});
+}
+function draw() {
+  metrics();
+  $("#inspector-status").textContent = !state ? "Aguardando pergunta" : state.status === "erro" ? "Interrompida" : state.status === "concluido" ? "Concluída" : "Em andamento";
+  $("#answer").textContent = state?.resposta || state?.erro || "Aguardando as próximas etapas. Nenhuma resposta foi gerada ainda.";
+  $("#answer").classList.toggle("empty", !state?.resposta && !state?.erro);
+  $("#answer").classList.toggle("error", state?.status === "erro");
+  $("#answer-note").textContent = state ? `Execução independente · ${state.cenario} · ${state.fontes.length} consulta(s). O histórico de outras perguntas não é reenviado.` : "";
+  const pane = $("#pane"), scroll = $(".inspector").scrollTop; pane.replaceChildren();
+  ({timeline: drawTimeline, rag: drawRag, context: drawContext, tokens: drawTokens})[tab](pane);
+  $(".inspector").scrollTop = scroll;
+  for (const b of document.querySelectorAll("[data-tab]")) b.setAttribute("aria-selected", String(b.dataset.tab === tab));
+  controls();
+}
+async function start() {
+  if (busy) return;
+  busy = true; auto = false; clearTimeout(autoTimer); controls(); status("Preparando execução independente…");
+  try {
+    state = await api("/api/start", {pergunta: $("#question").value, cenario: $("#scenario").value, url: $("#web-url").value, k: Number($("#top-k").value)});
+    tab = "timeline"; status("Pergunta preparada. Avance uma etapa ou execute tudo.");
+  } catch (error) {status(error.message, true);} finally {busy = false; draw();}
+}
+async function step() {
+  if (busy || !state || ["concluido", "erro"].includes(state.status)) return;
+  busy = true; controls(); status(`Executando: ${state.fase}… ${config.modo === "real" ? "Uma chamada real pode levar alguns segundos." : ""}`);
+  try {
+    state = await api("/api/step", {id: state.id});
+    status(state.status === "erro" ? state.erro : state.status === "concluido" ? "Concluído. Confira a resposta e as evidências." : "Etapa concluída. Você pode inspecionar os dados antes de continuar.", state.status === "erro");
+  } catch (error) {auto = false; status(error.message, true);} finally {
+    busy = false;
+    if (["concluido", "erro"].includes(state.status)) auto = false;
+    draw();
+    if (auto) autoTimer = setTimeout(() => {if (auto) step();}, config.modo === "simulado" ? 400 : 100);
+  }
+}
+  function compareFinished() {return !!comparison && comparison.every(r => ["concluido", "erro"].includes(r.status));}
+  function compareControls() {
+    $("#compare-start").disabled = compareBusy || !config?.pdf_disponivel;
+    $("#compare-step").disabled = compareBusy || compareAuto || !comparison || compareFinished();
+    $("#compare-all").disabled = !comparison || compareFinished() || compareBusy && !compareAuto;
+    $("#compare-all").textContent = compareAuto ? "Pausar após etapa" : "Executar comparação";
+    for (const id of ["#compare-document", "#compare-k", "#compare-question"]) $(id).disabled = compareBusy || compareAuto;
+    controls();
+  }
+  function compareStatus(text, error = false) {$("#compare-status").textContent = text; $("#compare-status").classList.toggle("error", error);}
+  function inputTokens(run) {
+    const calls = run?.chamadas || [];
+    return calls.length && calls.every(c => c.entrada != null) ? calls.reduce((sum,c) => sum + c.entrada, 0) : null;
+  }
+  function detail(title, data) {
+    const el = node("details", undefined, "event"), body = node("div", undefined, "detail");
+    body.append(jsonView(data)); el.append(node("summary", title), body); return el;
+  }
+  function compareCard(selector, title, run) {
+    const pane = $(selector); pane.replaceChildren();
+    const heading = node("div", undefined, "section-heading");
+    heading.append(node("h2", title), node("span", run ? run.status === "concluido" ? "Concluída" : run.status === "erro" ? "Interrompida" : run.fase : "Aguardando", "section-meta"));
+    pane.append(heading);
+    if (!run) return pane.append(message("Os resultados aparecerão após a preparação."));
+    const data = run.fontes.at(-1)?.dados, total = inputTokens(run);
+    const finalInput = run.status === "concluido" ? run.chamadas.at(-1)?.entrada : null;
+    const stats = node("div", undefined, "comparison-stats");
+    const format = n => n == null ? "—" : n.toLocaleString("pt-BR");
+    for (const [value,label] of [[format(data?.caracteres),"caracteres de texto retornados"],
+        [data ? `${data.paginas_enviadas.length} / ${data.paginas_total}` : "—","páginas enviadas / documento"],
+        [format(total),"tokens de entrada · total"],[format(finalInput),"tokens de entrada · geração final"]]) {
+      const metric = node("div"); metric.append(node("strong",value),node("span",label)); stats.append(metric);
+    }
+    pane.append(stats, node("p",run.chamadas.some(c => c.estimado) ? "Tokens estimados por caracteres; não são medição de API." : "Tokens informados pelo provedor, incluindo chamadas de seleção. Ausência de usage aparece como —.","footnote"));
+    const context = run.eventos.filter(e => e.tipo === "contexto").at(-1);
+    if (data) {
+      pane.append(node("h3","Conteúdo retornado"));
+      if (data.trechos) {
+        pane.append(node("p",`${data.trechos.length} de ${data.trechos_total} trechos. ${data.estrategia}. Role a área abaixo para conferir todos.`,"legend"));
+        const excerpts = node("div",undefined,"comparison-excerpts");
+        excerpts.tabIndex = 0; excerpts.setAttribute("role","region"); excerpts.setAttribute("aria-label","Trechos recuperados do PDF");
+        for (const chunk of data.trechos) {
+          const card = node("div",undefined,"chunk selected");
+          card.append(node("h3",`${chunk.id} · página ${chunk.pagina}`),node("div",chunk.texto,"chunk-text")); excerpts.append(card);
+        }
+        pane.append(excerpts);
+        if (!data.trechos.length) pane.append(message("Nenhum trecho com correspondência lexical."));
+      } else pane.append(node("p",`${data.paginas_total} páginas completas. Abra o contexto para inspecionar o texto efetivamente enviado.`,"legend"));
+      pane.append(node("p",`${data.arquivo} · SHA-256 ${data.sha256}`,"footnote"));
+    }
+    if (context) pane.append(detail("Contexto enviado / próxima chamada",context.detalhes.messages));
+    pane.append(node("h3","Resposta"),node("div",run.resposta || run.erro || "Avance pelas etapas para gerar a resposta.","answer"+(run.erro ? " error" : "")));
+    const discovery = run.eventos.find(e => e.tipo === "mcp");
+    if (discovery) pane.append(detail("Conexão e catálogo MCP",discovery.detalhes));
+    if (run.chamadas.length) pane.append(detail("Chamadas, payloads e tokens",run.chamadas));
+  }
+  function drawComparison() {
+    compareCard("#compare-full","Documento completo",comparison?.[0]);
+    compareCard("#compare-rag","Trechos recuperados",comparison?.[1]);
+    if (compareFinished()) {
+      const [full,rag] = comparison, left = inputTokens(full), right = inputTokens(rag);
+      if (full.status === "concluido" && rag.status === "concluido" && left > 0 && right != null) {
+        const ratio = (Math.abs(left-right)/left*100).toFixed(1), estimated = [...full.chamadas,...rag.chamadas].some(c => c.estimado);
+        $("#compare-summary").textContent = `${estimated ? "Estimativa: " : "Nesta execução: "}RAG usou ${ratio}% ${right <= left ? "menos" : "mais"} tokens de entrada no total. Compare também a resposta e as evidências; isto não é uma promessa de custo ou qualidade.`;
+      } else $("#compare-summary").textContent = "Não há comparação completa de tokens: uma estratégia falhou ou o provedor não informou usage. Não trate falha ou truncamento como economia.";
+    }
+    compareControls();
+  }
+  function invalidateComparison() {
+    compareAuto = false; clearTimeout(compareTimer); comparison = null;
+    $("#compare-summary").textContent = "Seleção alterada. Prepare outra comparação para manter pergunta e PDF iguais nos dois lados.";
+    compareStatus("Prepare a comparação."); drawComparison();
+  }
+  async function prepareComparison() {
+    if (compareBusy) return;
+    compareBusy = true; compareAuto = false; clearTimeout(compareTimer); compareControls();
+    compareStatus("Preparando duas execuções independentes…");
+    try {
+      const common = {pergunta:$("#compare-question").value,documento:$("#compare-document").value,k:Number($("#compare-k").value)};
+      comparison = await Promise.all(["pdf-completo","pdf-rag"].map(cenario => api("/api/start",{...common,cenario})));
+      $("#compare-summary").textContent = "Mesmo PDF, pergunta, modelo e catálogo. Avance até Contexto para conferir o que será enviado.";
+      compareStatus("Comparação preparada. Avance uma etapa ou execute as duas estratégias.");
+    } catch(error) {compareStatus(error.message,true);} finally {compareBusy = false; drawComparison();}
+  }
+  async function compareStep() {
+    if (compareBusy || !comparison || compareFinished()) return;
+    compareBusy = true; compareControls(); compareStatus("Executando a próxima etapa de cada estratégia…");
+    try {
+      const results = await Promise.allSettled(comparison.map(r => ["concluido","erro"].includes(r.status) ? Promise.resolve(r) : api("/api/step",{id:r.id})));
+      results.forEach((result,i) => {if(result.status === "fulfilled") comparison[i] = result.value;});
+      const failed = results.find(r => r.status === "rejected");
+      if(failed) throw failed.reason;
+      compareStatus(compareFinished() ? "Execuções encerradas. Confira respostas, evidências e eventuais erros." : "Etapa concluída. Inspecione os dados antes de continuar.");
+    } catch(error) {compareAuto = false; compareStatus(error.message,true);} finally {
+      compareBusy = false; if(compareFinished()) compareAuto = false; drawComparison();
+      if(compareAuto) compareTimer = setTimeout(()=>{if(compareAuto) compareStep();},config.modo === "simulado" ? 400 : 100);
+    }
+  }
+  for (const button of document.querySelectorAll("[data-view]")) button.addEventListener("click",()=>{
+    if(busy || auto || compareBusy || compareAuto) return;
+    const compare = button.dataset.view === "compare";
+    $("#explore-view").hidden = compare; $("#compare-view").hidden = !compare;
+    for(const item of document.querySelectorAll("[data-view]")) item.setAttribute("aria-pressed",String(item === button));
+    if(compare) drawComparison();
+  });
+  $("#compare-start").addEventListener("click",prepareComparison);
+  $("#compare-step").addEventListener("click",compareStep);
+  $("#compare-all").addEventListener("click",()=>{compareAuto = !compareAuto; if(!compareAuto) clearTimeout(compareTimer); compareControls(); if(compareAuto && !compareBusy) compareStep();});
+  for(const id of ["#compare-document","#compare-k","#compare-question"]) $(id).addEventListener("input",invalidateComparison);
+$("#start").addEventListener("click", start);
+$("#step").addEventListener("click", step);
+$("#all").addEventListener("click", () => {auto = !auto; if (!auto) clearTimeout(autoTimer); controls(); if (auto && !busy) step();});
+$("#scenario").addEventListener("change", () => {scenarioChanged(); invalidate();});
+for (const id of ["#web-url", "#top-k", "#question"]) $(id).addEventListener("input", invalidate);
+$("#theme").addEventListener("click", () => {document.documentElement.dataset.theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";});
+for (const b of document.querySelectorAll("[data-tab]")) b.addEventListener("click", () => {tab = b.dataset.tab; draw();});
+for (const [label, scenario, question] of presets) {
+  const button = node("button", label); button.addEventListener("click", () => {$("#scenario").value = scenario; $("#question").value = question; scenarioChanged(); invalidate();}); $("#presets").append(button);
+}
+async function init() {
+  try {
+    config = await api("/api/config");
+    $("#compare-mode").textContent = !config.pdf_disponivel ? "Instale requirements-painel.txt no Python usado para iniciar o painel; os PDFs também precisam estar presentes." : config.modo === "simulado" ? "PDFs, extração e busca locais reais. Modelo, decisões e transporte MCP simulados. Use o modo real para observar o protocolo e a geração." : "Modelo e transporte MCP reais. PDFs e SQLite locais. Mesma pergunta, sem histórico compartilhado.";
+    $("#mode").textContent = config.modo.toUpperCase(); $("#mode").classList.add(config.modo);
+    $("#notice").textContent = config.aviso;
+    $("#provider").textContent = config.modo === "simulado" ? "Sem chamadas ao modelo nem acesso à internet. MCP é mock; a busca no manual é local e real." : `Modelo: ${config.modelo} · Provedor: ${config.provedor} · Autenticação: ${config.autenticacao} · SDK MCP: ${config.mcp_instalado ? "instalado" : "não instalado"}`;
+    for (const [url, label] of Object.entries(config.web_urls)) {const option = node("option", label); option.value = url; $("#web-url").append(option);}
+    status("Escolha o cenário, prepare uma pergunta e avance pelas etapas."); scenarioChanged(); compareControls();
+  } catch (error) {status(`Não consegui conectar ao servidor local: ${error.message}`, true);}
+}
+init();
+</script>
+</body>
+</html>
